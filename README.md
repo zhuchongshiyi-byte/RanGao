@@ -8,10 +8,6 @@
 
 这是一个 **手机优先的可交互 Web App / PWA**，不是静态视觉稿。核心流程可以真实操作：开启相机、切换场景、按下快门、优化预览、保存、分享、在相册中筛选和删除。
 
-![引导页](screenshots/01-onboarding.png)
-![相机页](screenshots/02-camera.png)
-![预览页](screenshots/03-preview.png)
-![相册页](screenshots/04-gallery.png)
 
 ---
 
@@ -163,4 +159,3 @@ python -m http.server 8080
 ---
 
 简影 0.1.0 · 让摄影更简单
-

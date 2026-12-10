@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <linearGradient id="wallC" x1="100" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56604B"/>
+      <stop offset=".55" stop-color="#3F4939"/>
+      <stop offset="1" stop-color="#2B3328"/>
+    </linearGradient>
+    <linearGradient id="outsideC" x1="100" y1="100" x2="400" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE6BC"/>
+      <stop offset=".45" stop-color="#A9BC86"/>
+      <stop offset="1" stop-color="#718757"/>
+    </linearGradient>
+    <linearGradient id="chair" x1="300" y1="760" x2="760" y2="1450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFE3CC"/>
+      <stop offset=".5" stop-color="#D9C7AA"/>
+      <stop offset="1" stop-color="#AF987A"/>
+    </linearGradient>
+    <linearGradient id="cat" x1="430" y1="930" x2="720" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7A25B"/>
+      <stop offset=".5" stop-color="#C97A39"/>
+      <stop offset="1" stop-color="#8E4A1E"/>
+    </linearGradient>
+    <radialGradient id="sunC" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#FFF1C7" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#FFDFA0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFDFA0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vigC" cx="48%" cy="45%" r="75%">
+      <stop stop-color="#1C1408" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#1C1408" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#160F05" stop-opacity=".48"/>
+    </radialGradient>
+    <filter id="blurC" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurC5" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="shadowC" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="14" dy="26" stdDeviation="18" flood-color="#2A1608" flood-opacity=".35"/>
+    </filter>
+    <filter id="grainC">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .1"/></feComponentTransfer>
+    </filter>
+    <pattern id="boucle" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="2.1" fill="#FFF7E7" opacity=".35"/>
+      <circle cx="13" cy="11" r="1.8" fill="#6F5B43" opacity=".22"/>
+      <circle cx="8" cy="15" r="1.4" fill="#FFF7E7" opacity=".24"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="1600" fill="url(#wallC)"/>
+
+  <!-- window -->
+  <g>
+    <rect x="42" y="82" width="400" height="700" rx="4" fill="#3A2A1B"/>
+    <rect x="62" y="102" width="360" height="660" fill="url(#outsideC)"/>
+    <g filter="url(#blurC)" opacity=".9">
+      <ellipse cx="150" cy="300" rx="120" ry="180" fill="#7D9462"/>
+      <ellipse cx="330" cy="240" rx="100" ry="150" fill="#A4B985"/>
+      <ellipse cx="240" cy="540" rx="160" ry="120" fill="#67804F"/>
+      <circle cx="350" cy="210" r="60" fill="#FFF3CB" opacity=".55"/>
+    </g>
+    <g fill="#D9CFB9" opacity=".6">
+      <rect x="236" y="102" width="10" height="660"/>
+      <rect x="62" y="420" width="360" height="10"/>
+    </g>
+    <path d="M62 102h360v660H62z" fill="#FFF3D6" opacity=".08"/>
+  </g>
+
+  <!-- light shaft -->
+  <path d="M70 110 280 110 900 980 600 1320Z" fill="url(#sunC)" filter="url(#blurC)" opacity=".65"/>
+
+  <!-- wall frame / hanging plant shadow -->
+  <g filter="url(#blurC5)" opacity=".35" fill="#1B2117">
+    <rect x="580" y="150" width="220" height="300" rx="6"/>
+    <path d="M700 450c-20 90-50 160-90 210M720 450c10 80 36 140 74 180M690 450c-40 60-72 100-110 130" stroke="#1B2117" stroke-width="6" fill="none"/>
+  </g>
+
+  <!-- armchair -->
+  <g filter="url(#shadowC)">
+    <path d="M240 1460c-20 0-34-14-34-34V980c0-118 84-200 202-200h230c118 0 202 82 202 200v446c0 20-14 34-34 34Z" fill="url(#chair)"/>
+    <path d="M240 1460c-20 0-34-14-34-34V980c0-118 84-200 202-200h230c118 0 202 82 202 200v446c0 20-14 34-34 34Z" fill="url(#boucle)" opacity=".7"/>
+    <path d="M300 900c20-80 84-130 174-130h180c90 0 154 50 174 130" fill="#C8B494" opacity=".55"/>
+    <path d="M250 1120c-38 0-66 26-66 62v150c0 40 28 66 66 66h52v-278Z" fill="#CBB89A"/>
+    <path d="M812 1120c38 0 66 26 66 62v150c0 40-28 66-66 66h-52v-278Z" fill="#D4C1A2"/>
+    <path d="M300 1270c150-34 330-34 470 0v190H300Z" fill="#E4D5BC"/>
+    <path d="M300 1270c150-34 330-34 470 0v190H300Z" fill="url(#boucle)" opacity=".55"/>
+    <path d="M286 1248h480c18 0 30 14 28 32l-6 46c-2 16-16 28-32 28H296c-16 0-30-12-32-28l-6-46c-2-18 10-32 28-32Z" fill="#F0E5D0"/>
+    <g stroke="#B39B7C" stroke-width="3" opacity=".35" fill="none">
+      <path d="M320 940c-18 50-26 104-26 160M790 940c18 50 26 104 26 160"/>
+      <path d="M330 1330h430M330 1380h430"/>
+    </g>
+  </g>
+
+  <!-- cat -->
+  <g filter="url(#shadowC)">
+    <ellipse cx="540" cy="1218" rx="212" ry="46" fill="#4F351E" opacity=".3" filter="url(#blurC5)"/>
+    <!-- tail -->
+    <path d="M362 1110c-48 32-72 82-58 126 12 40 54 54 94 36 24-10 38-30 34-50-4-18-22-26-38-16-16 10-20 30-8 42" fill="none" stroke="url(#cat)" stroke-width="46" stroke-linecap="round"/>
+    <path d="M362 1110c-48 32-72 82-58 126 12 40 54 54 94 36" fill="none" stroke="#E7A25B" stroke-width="12" stroke-linecap="round" opacity=".45"/>
+    <!-- body -->
+    <path d="M446 1040c-24 58-18 122 20 160 40 40 116 52 178 28 64-24 98-82 84-140-14-58-66-96-132-100-64-4-124 12-150 52Z" fill="url(#cat)"/>
+    <!-- body stripes -->
+    <g fill="none" stroke="#8B471D" stroke-width="13" stroke-linecap="round" opacity=".55">
+      <path d="M462 1052c26 8 44 22 56 42"/>
+      <path d="M500 1032c26 10 42 26 52 48"/>
+      <path d="M542 1024c24 12 38 30 44 54"/>
+      <path d="M590 1032c18 14 28 34 30 58"/>
+      <path d="M634 1050c14 16 20 38 18 62"/>
+    </g>
+    <!-- fur edge -->
+    <g stroke="#F2BE7E" stroke-width="3" stroke-linecap="round" opacity=".5">
+      <path d="M440 1080c-8 12-12 24-12 38M436 1140c-2 14 2 26 8 36M470 1190c8 14 20 24 34 30M540 1216c14 6 30 8 46 6M620 1200c16-6 30-16 40-28M680 1156c10-14 16-30 18-46M684 1092c2-14-2-26-8-38"/>
+    </g>
+    <!-- head -->
+    <path d="M590 960c-38 8-62 38-62 78 0 48 36 84 84 84 48 0 84-36 84-84 0-46-34-82-78-84-10 0-20 2-28 6Z" fill="url(#cat)"/>
+    <!-- ears -->
+    <path d="M602 932c-6-26 0-46 12-56 10 10 22 28 28 50Z" fill="#B96B31"/>
+    <path d="M684 924c10-24 24-38 38-40 2 16 0 36-6 54Z" fill="#C97838"/>
+    <path d="M610 926c-2-14 0-24 4-30 6 6 10 16 12 28Z" fill="#E7A57C" opacity=".6"/>
+    <path d="M690 920c6-14 14-22 22-24 0 10-2 20-6 28Z" fill="#E7A57C" opacity=".6"/>
+    <!-- face shading -->
+    <path d="M610 1004c16-10 34-12 50-6" fill="none" stroke="#8B471D" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    <path d="M700 992c12-8 26-8 38-2" fill="none" stroke="#8B471D" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+    <!-- closed eyes -->
+    <path d="M618 1018c8 6 18 6 26 0M696 1010c8 8 20 8 28 0" fill="none" stroke="#4A2612" stroke-width="4" stroke-linecap="round"/>
+    <!-- muzzle -->
+    <path d="M646 1034c4-8 12-12 20-12s16 4 20 12c-6 12-12 18-20 18s-14-6-20-18Z" fill="#F3D4AE" opacity=".85"/>
+    <path d="M666 1034c-2 4-2 8 0 10" stroke="#8B471D" stroke-width="3" stroke-linecap="round"/>
+    <!-- whiskers -->
+    <g stroke="#F7E5C8" stroke-width="2" stroke-linecap="round" opacity=".65">
+      <path d="M628 1042 582 1050M630 1052 586 1066M704 1042 750 1048M702 1054 746 1066"/>
+    </g>
+    <!-- head stripes -->
+    <g fill="none" stroke="#8B471D" stroke-width="7" stroke-linecap="round" opacity=".5">
+      <path d="M646 946c2 20 2 34-2 46M670 940c0 20 0 34 2 46M694 944c-2 18-4 32-10 44"/>
+    </g>
+  </g>
+
+  <!-- blanket -->
+  <path d="M280 1260c50 20 90 62 108 120 10 32-14 52-44 42-52-18-82-72-104-142Z" fill="#C7B08D" opacity=".8"/>
+  <g stroke="#A88C67" stroke-width="3" opacity=".4">
+    <path d="M292 1288c36 16 64 48 78 86M306 1272c34 18 60 48 74 84"/>
+  </g>
+
+  <!-- foreground plant -->
+  <g filter="url(#blurC)" opacity=".7">
+    <path d="M800 1600c-20-140-8-250 36-340" stroke="#34402D" stroke-width="14" fill="none"/>
+    <g fill="#4F6041">
+      <ellipse cx="790" cy="1320" rx="80" ry="36" transform="rotate(-32 790 1320)"/>
+      <ellipse cx="850" cy="1410" rx="90" ry="40" transform="rotate(22 850 1410)"/>
+      <ellipse cx="740" cy="1450" rx="60" ry="28" transform="rotate(-18 740 1450)"/>
+      <ellipse cx="860" cy="1220" rx="55" ry="25" transform="rotate(-44 860 1220)"/>
+    </g>
+  </g>
+
+  <!-- dust motes -->
+  <g fill="#FFEDC5" opacity=".55">
+    <circle cx="350" cy="470" r="4"/><circle cx="420" cy="560" r="3"/><circle cx="500" cy="380" r="5"/>
+    <circle cx="300" cy="650" r="3"/><circle cx="580" cy="620" r="2.5"/><circle cx="650" cy="500" r="3"/>
+  </g>
+
+  <rect width="900" height="1600" fill="url(#vigC)"/>
+  <rect width="900" height="1600" filter="url(#grainC)" opacity=".55"/>
+</svg>

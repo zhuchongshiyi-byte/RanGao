@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <linearGradient id="skyL" x1="450" y1="0" x2="450" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C7F96"/>
+      <stop offset=".34" stop-color="#9FB2B2"/>
+      <stop offset=".62" stop-color="#E9C6A5"/>
+      <stop offset=".82" stop-color="#F6D9B4"/>
+      <stop offset="1" stop-color="#F1D2A8"/>
+    </linearGradient>
+    <radialGradient id="sunL" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#FFFBE8"/>
+      <stop offset=".22" stop-color="#FFEDC0"/>
+      <stop offset=".55" stop-color="#F7C78D" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#F7C78D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x1="450" y1="1010" x2="450" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AFC6C6"/>
+      <stop offset=".38" stop-color="#7897A1"/>
+      <stop offset="1" stop-color="#2F4C59"/>
+    </linearGradient>
+    <radialGradient id="vigL" cx="50%" cy="48%" r="78%">
+      <stop stop-color="#1B2A2C" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#1B2A2C" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#152226" stop-opacity=".42"/>
+    </radialGradient>
+    <filter id="blurL" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blurL6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="grainL">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1600" fill="url(#skyL)"/>
+
+  <!-- sun -->
+  <circle cx="590" cy="520" r="300" fill="url(#sunL)"/>
+  <circle cx="590" cy="520" r="74" fill="#FFF8E2" opacity=".9"/>
+
+  <!-- clouds -->
+  <g filter="url(#blurL)" opacity=".5">
+    <ellipse cx="250" cy="380" rx="210" ry="30" fill="#F6DCC0"/>
+    <ellipse cx="700" cy="310" rx="240" ry="26" fill="#EED4BD"/>
+    <ellipse cx="500" cy="650" rx="280" ry="22" fill="#FFE7C8"/>
+    <ellipse cx="160" cy="700" rx="180" ry="18" fill="#FFE3C3"/>
+  </g>
+
+  <!-- far mountains -->
+  <g filter="url(#blurL6)">
+    <path d="M0 940 120 720l70 90 90-120 90 130 80-80 100 130 90-60 110 100 60-50 90 80v160H0Z" fill="#95A7AE" opacity=".65"/>
+    <path d="M0 990 150 820l80 70 100-110 90 120 100-60 90 90 100-40 90 80 100-30v140H0Z" fill="#718B97" opacity=".7"/>
+  </g>
+
+  <!-- mid mountains -->
+  <path d="M0 1090 130 900l80 70 100-120 110 140 90-70 100 100 90-60 110 90 90-40v130H0Z" fill="#4E6A75"/>
+  <path d="M0 1070 130 900l80 70 100-120 110 140 90-70 100 100 90-60 110 90 90-40" fill="none" stroke="#E7CBA8" stroke-width="3" opacity=".32"/>
+
+  <!-- near ridge -->
+  <path d="M0 1140c120-80 200-90 300-60 90 26 160 20 240-14 110-46 220-36 360 30v84H0Z" fill="#334E58"/>
+  <path d="M0 1150c120-80 200-90 300-60 90 26 160 20 240-14 110-46 220-36 360 30" fill="none" stroke="#F0CFA6" stroke-width="4" opacity=".25"/>
+
+  <!-- lake -->
+  <path d="M0 1170h900v430H0Z" fill="url(#lake)"/>
+  <path d="M0 1170h900v26H0Z" fill="#DCE3DA" opacity=".25"/>
+
+  <!-- sun reflection -->
+  <g filter="url(#blurL6)" opacity=".65">
+    <path d="M560 1172h60l-10 60h-40Z" fill="#FFEFC6" opacity=".8"/>
+    <path d="M540 1240h100l-18 70h-64Z" fill="#FFE6B5" opacity=".55"/>
+    <path d="M520 1320h140l-24 76h-92Z" fill="#FFDDA8" opacity=".38"/>
+    <path d="M500 1410h180l-30 90H530Z" fill="#FFD79F" opacity=".25"/>
+  </g>
+
+  <!-- mountain reflections -->
+  <g opacity=".28" filter="url(#blurL6)">
+    <path d="M0 1230 100 1190l90 30 100-40 100 50 90-30 120 40 90-20 110 40 100-20v180H0Z" fill="#203C47"/>
+    <path d="M0 1360c120-30 220-28 330 4 130 38 250 30 360-10 80-28 150-26 210-4v120H0Z" fill="#18333E"/>
+  </g>
+
+  <!-- ripples -->
+  <g stroke="#E8E2CE" stroke-linecap="round" opacity=".3">
+    <path d="M80 1280h110M260 1260h70M700 1300h130M180 1360h160M540 1340h90M60 1440h140M680 1430h120M300 1490h110" stroke-width="3"/>
+    <path d="M120 1320h60M760 1360h70M420 1410h70M200 1460h90" stroke-width="2" opacity=".7"/>
+  </g>
+
+  <!-- foreground rocks -->
+  <g filter="url(#blurL6)">
+    <path d="M0 1600v-120c50-30 110-26 150 10 40 36 90 42 140 20 50-22 90-10 110 30l10 60Z" fill="#233A40"/>
+    <path d="M900 1600v-150c-60-30-130-18-170 26-30 34-80 44-130 20-30-14-50-8-60 20l-10 84Z" fill="#1B3037"/>
+    <path d="M0 1520c60-24 110-16 150 16M900 1490c-60-26-120-14-160 26" fill="none" stroke="#F2D1A4" stroke-width="4" opacity=".28"/>
+  </g>
+
+  <!-- foreground grass -->
+  <g stroke-linecap="round" opacity=".8">
+    <g stroke="#1B2F2F">
+      <path d="M40 1600c6-100 20-170 44-230M90 1600c2-90 14-160 34-220M150 1600c0-70 10-130 26-180M760 1600c-4-100-18-170-40-230M820 1600c0-90-14-160-32-220M870 1600c-2-70-12-130-26-180" stroke-width="7"/>
+    </g>
+    <g stroke="#8A9A72" opacity=".55">
+      <path d="M70 1600c0-80 10-150 28-210M180 1600c2-60 10-110 22-160M800 1600c-2-80-12-150-28-210" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- birds -->
+  <g stroke="#384B4F" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M330 420c8-8 16-8 24 0M354 420c8-8 16-8 24 0"/>
+    <path d="M400 380c6-6 12-6 18 0M418 380c6-6 12-6 18 0"/>
+    <path d="M290 460c5-5 10-5 15 0M305 460c5-5 10-5 15 0"/>
+  </g>
+
+  <!-- mist -->
+  <g filter="url(#blurL)" opacity=".45">
+    <ellipse cx="300" cy="1120" rx="280" ry="26" fill="#F4E4CB"/>
+    <ellipse cx="680" cy="1080" rx="260" ry="22" fill="#F4E4CB"/>
+  </g>
+
+  <rect width="900" height="1600" fill="url(#vigL)"/>
+  <rect width="900" height="1600" filter="url(#grainL)" opacity=".5"/>
+</svg>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0908">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="简影：自动识别光线与场景，帮你轻松拍出更好的照片。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="简影">
+  <title>简影 · 打开就能拍好</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.9 5 3.1 7.2 8.1 8.1-5 .9-7.2 3.1-8.1 8.1-.9-5-3.1-7.2-8.1-8.1 5-.9 7.2-3.1 8.1-8.1Z"/><path d="M19 3v3M17.5 4.5h3"/></symbol>
+    <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5.5 17 4.2-4.2a1.6 1.6 0 0 1 2.2 0l2 2 1.7-1.7a1.6 1.6 0 0 1 2.2 0l2.7 2.7"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 8.5A3.5 3.5 0 0 1 7.5 5h9A3.5 3.5 0 0 1 20 8.5v7a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 15.5Z"/><path d="M9 10.5a3.4 3.4 0 0 1 5.9-2.1M15 9.5V7M15 13.5a3.4 3.4 0 0 1-5.9 2.1M9 14.5V17"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M6.5 7l.8 11.2A2.5 2.5 0 0 0 9.8 20.5h4.4a2.5 2.5 0 0 0 2.5-2.3L17.5 7M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.5" r="3.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.3A7 7 0 0 1 19.7 12M4.3 12a7 7 0 0 0 13.6 3.7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M5 10v4h3.5l4 3.5v-11l-4 3.5Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9.5" cy="10" r="1.5"/><path d="m5.5 17 4.2-4.2a1.6 1.6 0 0 1 2.2 0l2 2 1.7-1.7a1.6 1.6 0 0 1 2.2 0l2.7 2.7"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.4 2.6-5.4 5.5-5.4s5.1 2 5.5 5.4"/><path d="M15.5 5.4a3 3 0 0 1 0 5.8M17 14c2.2.3 3.7 2.1 4 5"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m3 18 5.5-8 3.3 4.4 2.7-3.4L21 18Z"/><circle cx="17" cy="6.5" r="2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5Z"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M6 3v8M9 3v8M6 7h3M7.5 11v10M15 3c-1.5 2-2 4-2 6 0 2 1 3 2.5 3S18 11 18 9c0-2-.5-4-3-6ZM16 12v9"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="8" cy="8" rx="2.2" ry="2.8"/><ellipse cx="16" cy="8" rx="2.2" ry="2.8"/><ellipse cx="4.8" cy="13" rx="1.8" ry="2.3"/><ellipse cx="19.2" cy="13" rx="1.8" ry="2.3"/><path d="M7 18.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5c0 1.8-1.4 3-3.2 2.6-.8-.2-1.2-.4-1.8-.4s-1 .2-1.8.4C8.4 21.5 7 20.3 7 18.5Z"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="m8 21 3-5 2-4-3-2-2 4M13 12l-1-4 4 1 2 4M10 16l-4 2M15 9l3 2 1 4"/></symbol>
+  </svg>
+
+  <div class="stage">
+    <aside class="stage-brand" aria-hidden="true">
+      <span class="stage-brand__cn">简影</span>
+      <span class="stage-brand__en">JIANYING</span>
+      <span class="stage-brand__rule"></span>
+      <span class="stage-brand__note">手机交互原型 · 0.1</span>
+    </aside>
+
+    <div class="app-frame" id="app">
+      <div class="app-grain" aria-hidden="true"></div>
+
+      <!-- 01 引导 -->
+      <section class="screen screen--onboard" data-screen="onboarding" aria-label="欢迎使用简影">
+        <div class="onboard__media"><img src="assets/demo-food.svg" alt="窗边的咖啡与可颂" draggable="false"></div>
+        <div class="onboard__veil" aria-hidden="true"></div>
+        <header class="onboard__top">
+          <div class="brand brand--light">
+            <img class="brand__mark" src="assets/logo.svg" alt="">
+            <span class="brand__text"><strong>简影</strong><small>JIANYING</small></span>
+          </div>
+          <button class="chip chip--glass" type="button" data-action="open-about">关于</button>
+        </header>
+        <div class="onboard__content">
+          <p class="eyebrow eyebrow--light">为不会调参数的你</p>
+          <h1>打开，<br>就能拍好<span class="accent">。</span></h1>
+          <p class="onboard__lede">自动看懂光线和场景，调好相机，<br>你只需要按下快门。</p>
+          <ul class="onboard__features" aria-label="产品特点">
+            <li><svg><use href="#i-sparkle"/></svg><span>自动识别场景</span></li>
+            <li><svg><use href="#i-sun"/></svg><span>实时优化光线</span></li>
+            <li><svg><use href="#i-people"/></svg><span>新手也能看懂</span></li>
+          </ul>
+          <button class="btn btn--primary btn--xl" type="button" data-action="start-camera">
+            开始拍摄<svg class="btn__arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="btn btn--text onboard__demo" type="button" data-action="start-demo">先体验演示 <span>无需授权</span></button>
+          <p class="onboard__fine"><svg><use href="#i-lock"/></svg>授权后才会使用相机 · 照片仅保存在本机</p>
+        </div>
+      </section>
+
+      <!-- 02 相机 -->
+      <section class="screen screen--camera is-grid" data-screen="camera" aria-label="拍摄">
+        <div class="camera__feed" id="camera-feed">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <img id="demo-image" src="assets/demo-food.svg" alt="" draggable="false">
+        </div>
+        <div class="camera__grid" aria-hidden="true"></div>
+        <div class="camera__veil camera__veil--top" aria-hidden="true"></div>
+        <div class="camera__veil camera__veil--bottom" aria-hidden="true"></div>
+
+        <header class="camera__top">
+          <div class="brand brand--light brand--camera">
+            <img class="brand__mark" src="assets/logo.svg" alt="">
+            <span class="brand__text"><strong>简影</strong><small>JIANYING</small></span>
+          </div>
+          <button class="live-pill" id="live-pill" type="button" data-action="enable-camera" aria-label="开启相机">
+            <span class="live-dot"></span><span id="live-label">演示模式</span>
+          </button>
+          <button class="icon-btn icon-btn--glass" type="button" data-action="open-settings" aria-label="设置">
+            <svg><use href="#i-settings"/></svg>
+          </button>
+        </header>
+
+        <button class="scene-card" id="scene-card" type="button" data-action="explain" aria-label="查看自动调整说明">
+          <span class="scene-card__spark"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="scene-card__copy">
+            <span class="scene-card__title"><strong id="scene-name">窗边美食</strong><span id="scene-conf">96%</span></span>
+            <span class="scene-card__sub" id="scene-sub">暖光 · 主体清晰</span>
+          </span>
+          <span class="scene-card__chevron"><svg><use href="#i-chevron"/></svg></span>
+        </button>
+
+        <div class="params" id="params" aria-label="当前相机参数">
+          <div class="param"><span>ISO</span><b id="param-iso">200</b></div>
+          <div class="param"><span>快门</span><b id="param-shutter">1/125 s</b></div>
+          <div class="param"><span>白平衡</span><b id="param-wb">5200 K</b></div>
+          <div class="param"><span>曝光</span><b id="param-ev">+0.7</b></div>
+        </div>
+
+        <div class="focus" id="focus" aria-hidden="true" style="--fx:57%;--fy:52%">
+          <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+          <span class="focus__dot"></span>
+          <em>主体已锁定</em>
+        </div>
+
+        <div class="camera__hint" id="camera-hint">
+          <svg class="hint__spark"><use href="#i-sparkle"/></svg>
+          <span id="hint-text">把杯子放在右侧三分线上，画面会更透气。</span>
+          <button type="button" data-action="dismiss-tip" aria-label="关闭提示"><svg><use href="#i-close"/></svg></button>
+        </div>
+
+        <div class="camera__bottom">
+          <div class="mode-scroller" id="mode-scroller" role="tablist" aria-label="拍摄模式"></div>
+          <div class="shutter-row">
+            <button class="thumb" id="gallery-thumb" type="button" data-action="open-gallery" aria-label="打开相册">
+              <img id="thumb-img" alt="" draggable="false">
+              <span class="thumb__empty"><svg><use href="#i-image"/></svg></span>
+            </button>
+            <button class="shutter" id="shutter" type="button" data-action="capture" aria-label="拍摄照片"><span></span></button>
+            <button class="round-btn" type="button" data-action="flip-camera" aria-label="切换镜头">
+              <svg><use href="#i-flip"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 照片预览 -->
+      <section class="screen screen--preview" data-screen="preview" aria-label="照片预览">
+        <div class="preview__stage">
+          <img class="preview__img" id="preview-opt" alt="刚刚拍摄并自动优化的照片">
+          <img class="preview__img preview__raw" id="preview-raw" alt="原始照片">
+          <div class="preview__top">
+            <button class="icon-btn icon-btn--glass" type="button" data-action="close-preview" aria-label="返回拍摄">
+              <svg><use href="#i-back"/></svg>
+            </button>
+            <div class="compare" id="compare" role="group" aria-label="对比原图">
+              <button type="button" data-compare="optimized" class="is-active">优化后</button>
+              <button type="button" data-compare="raw">原图</button>
+            </div>
+            <span class="preview__top-spacer"></span>
+          </div>
+          <span class="badge badge--glass" id="preview-badge"><svg><use href="#i-sparkle"/></svg>已自动优化</span>
+        </div>
+        <div class="photo-sheet">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="photo-sheet__head">
+            <div>
+              <h2>拍好了<span class="accent">。</span></h2>
+              <p id="preview-meta">窗边美食 · 今天 18:42</p>
+            </div>
+            <span class="scene-pill" id="preview-pill">美食</span>
+          </div>
+          <div class="stats" id="preview-stats"></div>
+          <p class="note" id="preview-note"><svg><use href="#i-sparkle"/></svg><span>提亮暗部，保留了食物温暖的色泽。</span></p>
+          <div class="shoot-tip" id="preview-tip">
+            <span class="shoot-tip__label">下次试试</span>
+            <p id="preview-tip-text">把杯子放在右侧三分线上，画面会更透气。</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn--primary btn--grow" id="save-btn" type="button" data-action="save">
+              <svg class="btn__check"><use href="#i-check"/></svg><span>保存到相册</span>
+            </button>
+            <button class="btn btn--square" type="button" data-action="share" aria-label="分享照片">
+              <svg><use href="#i-share"/></svg>
+            </button>
+          </div>
+          <button class="btn btn--text photo-sheet__retake" type="button" data-action="retake">重拍</button>
+        </div>
+      </section>
+
+      <!-- 04 相册 -->
+      <section class="screen screen--gallery" data-screen="gallery" aria-label="相册">
+        <div class="gallery__scroll" id="gallery-scroll">
+          <header class="gallery__head">
+            <div>
+              <p class="eyebrow">你的影像</p>
+              <h1>相册<span class="count" id="gallery-count">0</span></h1>
+            </div>
+            <div class="gallery__tools">
+              <button class="icon-btn icon-btn--light" type="button" data-action="open-camera" aria-label="去拍摄"><svg><use href="#i-camera"/></svg></button>
+              <button class="icon-btn icon-btn--light" type="button" data-action="open-settings" aria-label="设置"><svg><use href="#i-settings"/></svg></button>
+            </div>
+          </header>
+          <div class="filters" id="filters" role="tablist" aria-label="按场景筛选">
+            <button class="filter is-active" type="button" data-filter="all" role="tab" aria-selected="true">全部</button>
+            <button class="filter" type="button" data-filter="portrait" role="tab" aria-selected="false">人像</button>
+            <button class="filter" type="button" data-filter="landscape" role="tab" aria-selected="false">风景</button>
+            <button class="filter" type="button" data-filter="night" role="tab" aria-selected="false">夜景</button>
+            <button class="filter" type="button" data-filter="food" role="tab" aria-selected="false">美食</button>
+            <button class="filter" type="button" data-filter="pet" role="tab" aria-selected="false">宠物</button>
+            <button class="filter" type="button" data-filter="sport" role="tab" aria-selected="false">运动</button>
+          </div>
+          <div class="gallery__groups" id="gallery-groups"></div>
+          <div class="gallery__empty" id="gallery-empty" hidden>
+            <span class="gallery__empty-icon"><svg><use href="#i-image"/></svg></span>
+            <h2>这里还没有照片</h2>
+            <p>拍下的第一张照片，会出现在这里。</p>
+          </div>
+          <p class="gallery__fine"><svg><use href="#i-shield"/></svg>照片保存在本机，不会上传</p>
+        </div>
+        <button class="capture-fab" type="button" data-action="open-camera"><svg><use href="#i-camera"/></svg>继续拍摄</button>
+      </section>
+
+      <!-- 05 设置 -->
+      <section class="screen screen--settings" data-screen="settings" aria-label="设置">
+        <div class="settings__scroll">
+          <header class="settings__head">
+            <button class="icon-btn icon-btn--light" type="button" data-action="close-settings" aria-label="返回"><svg><use href="#i-back"/></svg></button>
+            <span class="settings__head-title">设置</span>
+            <span class="settings__head-spacer"></span>
+          </header>
+          <div class="settings__hero">
+            <p class="eyebrow">按你的习惯来</p>
+            <h1>拍摄，更顺手<span class="accent">。</span></h1>
+          </div>
+
+          <p class="group-label">拍摄辅助</p>
+          <div class="setting-card">
+            <label class="setting-row">
+              <span class="setting-icon setting-icon--amber"><svg><use href="#i-sparkle"/></svg></span>
+              <span class="setting-copy"><b>拍摄提示</b><small>根据场景给出简单建议</small></span>
+              <input type="checkbox" id="toggle-tips" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-icon setting-icon--blue"><svg><use href="#i-grid"/></svg></span>
+              <span class="setting-copy"><b>构图网格</b><small>用三分线帮你摆正画面</small></span>
+              <input type="checkbox" id="toggle-grid" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-icon setting-icon--rose"><svg><use href="#i-sound"/></svg></span>
+              <span class="setting-copy"><b>快门声</b><small>按下快门时给出轻提示</small></span>
+              <input type="checkbox" id="toggle-sound" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <p class="group-label">智能</p>
+          <div class="setting-card">
+            <label class="setting-row">
+              <span class="setting-icon setting-icon--green"><svg><use href="#i-sun"/></svg></span>
+              <span class="setting-copy"><b>自动场景识别</b><small>根据光线自动选择合适的设置</small></span>
+              <input type="checkbox" id="toggle-auto" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <button class="setting-row setting-row--button" type="button" data-action="request-permission">
+              <span class="setting-icon setting-icon--ink"><svg><use href="#i-camera"/></svg></span>
+              <span class="setting-copy"><b>相机权限</b><small id="permission-sub">演示画面，不会使用相机</small></span>
+              <span class="setting-value" id="permission-value"><i></i>未开启</span>
+              <svg class="setting-chevron"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+
+          <p class="group-label">更多</p>
+          <div class="setting-card">
+            <button class="setting-row setting-row--button" type="button" data-action="open-about">
+              <span class="setting-icon setting-icon--paper"><svg><use href="#i-info"/></svg></span>
+              <span class="setting-copy"><b>关于简影</b><small>产品理念、版本与能力说明</small></span>
+              <svg class="setting-chevron"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="setting-row setting-row--button" type="button" data-action="replay-onboarding">
+              <span class="setting-icon setting-icon--paper"><svg><use href="#i-refresh"/></svg></span>
+              <span class="setting-copy"><b>重新观看新手引导</b><small>再看一次简影能为你做什么</small></span>
+              <svg class="setting-chevron"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+          <p class="settings__footer">简影 0.1.0 · 让摄影更简单</p>
+        </div>
+      </section>
+
+      <!-- 解释弹层 -->
+      <div class="sheet" id="explain-sheet" aria-hidden="true">
+        <div class="sheet__backdrop" data-close-sheet="explain"></div>
+        <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="explain-title">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="sheet__head">
+            <div><p class="eyebrow">自动优化</p><h2 id="explain-title">刚才自动做了什么</h2></div>
+            <button class="icon-btn icon-btn--light" type="button" data-close-sheet="explain" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <p class="sheet__lede" id="explain-sub">窗边美食 · 简影替你调整了这些设置</p>
+          <div class="explain-list" id="explain-list"></div>
+          <button class="btn btn--dark btn--full" type="button" data-close-sheet="explain">知道了</button>
+        </div>
+      </div>
+
+      <!-- 关于弹层 -->
+      <div class="sheet" id="about-sheet" aria-hidden="true">
+        <div class="sheet__backdrop" data-close-sheet="about"></div>
+        <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="sheet__head">
+            <div class="about__brand">
+              <img src="assets/logo-dark.svg" alt="">
+              <div><p class="eyebrow">JIANYING</p><h2 id="about-title">简影 <small>0.1.0</small></h2></div>
+            </div>
+            <button class="icon-btn icon-btn--light" type="button" data-close-sheet="about" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <p class="about__line">让摄影更简单，让每个人都能轻松记录生活中的好画面。</p>
+          <div class="about__block">
+            <h3>这是一份手机交互原型</h3>
+            <p>相机、拍摄、保存与相册管理都可以体验。浏览器无法直接改写手机原生的 ISO、快门等硬件参数，因此参数为模拟展示，实时画面优化通过色彩与曝光处理实现。</p>
+          </div>
+          <div class="about__block">
+            <h3>关于隐私</h3>
+            <p>只有在你点击“开始拍摄”并授权后才会访问相机；照片保存在本机浏览器中，不会上传服务器。</p>
+          </div>
+          <button class="btn btn--dark btn--full" type="button" data-close-sheet="about">知道了</button>
+          <button class="about__reset" type="button" data-action="reset-demo">重置演示数据</button>
+        </div>
+      </div>
+
+      <!-- 删除确认 -->
+      <div class="sheet" id="confirm-sheet" aria-hidden="true">
+        <div class="sheet__backdrop" data-close-sheet="confirm"></div>
+        <div class="sheet__panel sheet__panel--compact" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+          <div class="handle" aria-hidden="true"></div>
+          <h2 id="confirm-title">删除这张照片？</h2>
+          <p class="sheet__lede">删除后无法恢复。照片只保存在本机，不会有云端副本。</p>
+          <div class="confirm-actions">
+            <button class="btn btn--soft btn--grow" type="button" data-close-sheet="confirm">再想想</button>
+            <button class="btn btn--danger btn--grow" type="button" data-action="confirm-delete">删除</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 照片详情 -->
+      <div class="detail" id="photo-detail" aria-hidden="true" tabindex="-1">
+        <div class="detail__stage">
+          <img id="detail-img" alt="照片">
+          <div class="detail__top">
+            <button class="icon-btn icon-btn--glass" type="button" data-action="close-detail" aria-label="关闭"><svg><use href="#i-back"/></svg></button>
+            <button class="icon-btn icon-btn--glass icon-btn--danger" type="button" data-action="delete-photo" aria-label="删除照片"><svg><use href="#i-trash"/></svg></button>
+          </div>
+          <span class="badge badge--glass" id="detail-badge"><svg><use href="#i-sparkle"/></svg>自动优化</span>
+        </div>
+        <div class="photo-sheet detail__sheet">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="photo-sheet__head">
+            <div>
+              <p class="eyebrow" id="detail-eyebrow">2026年10月24日 · 18:42</p>
+              <h2 id="detail-title">窗边美食</h2>
+            </div>
+            <span class="scene-pill" id="detail-pill">美食</span>
+          </div>
+          <div class="stats" id="detail-stats"></div>
+          <p class="note" id="detail-note"><svg><use href="#i-sparkle"/></svg><span></span></p>
+          <div class="shoot-tip" id="detail-tip">
+            <span class="shoot-tip__label">下次试试</span>
+            <p id="detail-tip-text">把杯子放在右侧三分线上，画面会更透气。</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn--dark btn--grow" type="button" data-action="share-detail"><svg class="btn__check"><use href="#i-share"/></svg><span>分享照片</span></button>
+            <button class="btn btn--square btn--soft" type="button" data-action="delete-photo" aria-label="删除照片"><svg><use href="#i-trash"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast__icon"><svg><use href="#i-check"/></svg></span>
+        <span id="toast-text">已保存到相册</span>
+      </div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <div class="sr-only" id="sr-status" aria-live="polite"></div>
+    </div>
+
+    <p class="stage-hint" aria-hidden="true">建议使用手机打开 · 允许相机后体验完整流程</p>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

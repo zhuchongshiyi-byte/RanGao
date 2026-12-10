@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <linearGradient id="sky" x1="450" y1="0" x2="450" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07101E"/>
+      <stop offset=".55" stop-color="#0E2033"/>
+      <stop offset="1" stop-color="#1B3346"/>
+    </linearGradient>
+    <linearGradient id="street" x1="450" y1="860" x2="450" y2="1600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#182A39"/>
+      <stop offset=".45" stop-color="#0E1B27"/>
+      <stop offset="1" stop-color="#070D14"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#FFC37E" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#F09A54" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#F09A54" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#7EC8E8" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#7EC8E8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="42%" r="75%">
+      <stop stop-color="#000" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#000" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".58"/>
+    </radialGradient>
+    <filter id="bokehBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="rainBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="grainNight">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1600" fill="url(#sky)"/>
+
+  <!-- distant buildings -->
+  <g opacity=".8">
+    <path d="M0 760V420l96-22v342h44V330l120-30v460h40V512l90 26v222h40V380l110-24v404h40V280l120-34v514h40V470l106 24v266h54v-160l80 14v166Z" fill="#0A1724"/>
+    <g fill="#F7C786" opacity=".55">
+      <rect x="42" y="472" width="12" height="18" rx="2"/><rect x="72" y="526" width="9" height="14" rx="2"/>
+      <rect x="130" y="382" width="13" height="20" rx="2"/><rect x="168" y="452" width="9" height="14" rx="2"/>
+      <rect x="228" y="370" width="10" height="16" rx="2"/><rect x="276" y="548" width="12" height="18" rx="2"/>
+      <rect x="378" y="340" width="14" height="22" rx="2"/><rect x="420" y="420" width="9" height="14" rx="2"/>
+      <rect x="486" y="330" width="12" height="18" rx="2"/><rect x="534" y="392" width="9" height="14" rx="2"/>
+      <rect x="626" y="520" width="14" height="22" rx="2"/><rect x="668" y="590" width="10" height="16" rx="2"/>
+    </g>
+    <g fill="#9FD5E7" opacity=".4">
+      <rect x="56" y="540" width="10" height="16" rx="2"/><rect x="146" y="500" width="10" height="16" rx="2"/>
+      <rect x="296" y="424" width="12" height="18" rx="2"/><rect x="400" y="480" width="10" height="16" rx="2"/>
+      <rect x="508" y="420" width="10" height="16" rx="2"/><rect x="652" y="440" width="12" height="18" rx="2"/>
+    </g>
+  </g>
+
+  <!-- street-level shopfronts -->
+  <g>
+    <path d="M0 790h900v130H0z" fill="#0E1D2A"/>
+    <g filter="url(#bokehBlur)">
+      <rect x="30" y="812" width="180" height="78" rx="12" fill="#E89B5B" opacity=".7"/>
+      <rect x="640" y="800" width="210" height="92" rx="14" fill="#79BBD3" opacity=".55"/>
+    </g>
+    <g stroke="#E9B27D" stroke-width="3" opacity=".55">
+      <path d="M46 840h148M46 860h110"/>
+    </g>
+    <g fill="#FFD7A6" opacity=".65">
+      <circle cx="72" cy="820" r="5"/><circle cx="756" cy="836" r="4"/><circle cx="788" cy="864" r="5"/>
+    </g>
+  </g>
+
+  <!-- bokeh lights -->
+  <g filter="url(#bokehBlur)">
+    <circle cx="120" cy="700" r="28" fill="url(#warmGlow)"/>
+    <circle cx="220" cy="654" r="15" fill="url(#warmGlow)"/>
+    <circle cx="310" cy="730" r="38" fill="url(#warmGlow)" opacity=".8"/>
+    <circle cx="760" cy="680" r="26" fill="url(#warmGlow)"/>
+    <circle cx="820" cy="742" r="40" fill="url(#warmGlow)" opacity=".7"/>
+    <circle cx="680" cy="612" r="14" fill="url(#warmGlow)"/>
+    <circle cx="470" cy="640" r="20" fill="url(#blueGlow)"/>
+    <circle cx="596" cy="700" r="12" fill="url(#blueGlow)"/>
+  </g>
+
+  <!-- street -->
+  <path d="M0 860h900v740H0z" fill="url(#street)"/>
+  <path d="M0 860h900v18H0z" fill="#72A7BB" opacity=".2"/>
+
+  <!-- wet road reflections -->
+  <g opacity=".5" filter="url(#rainBlur)">
+    <path d="M96 900c36 90 20 230-26 360-8 22 4 32 18 10 46-78 68-244 42-370Z" fill="#E9A35E" opacity=".37"/>
+    <path d="M278 900c20 130 4 290-36 420-6 20 8 28 18 8 46-84 72-288 54-428Z" fill="#F3B877" opacity=".3"/>
+    <path d="M700 880c20 120 24 250 4 360-4 24 10 30 18 6 28-96 26-262 6-366Z" fill="#79BBD3" opacity=".3"/>
+    <path d="M816 890c10 120-6 234-32 330-6 20 6 26 14 4 30-80 44-228 36-334Z" fill="#E4A160" opacity=".24"/>
+  </g>
+  <g fill="#D9EEF5" opacity=".26">
+    <ellipse cx="210" cy="1130" rx="70" ry="6"/>
+    <ellipse cx="620" cy="1210" rx="56" ry="5"/>
+    <ellipse cx="760" cy="1000" rx="44" ry="4"/>
+    <ellipse cx="420" cy="1400" rx="88" ry="7"/>
+  </g>
+
+  <!-- crosswalk -->
+  <g fill="#DFE9EA" opacity=".17">
+    <path d="M420 980h54l-38 210h-76Z"/>
+    <path d="M492 980h54l-28 210h-76Z"/>
+    <path d="M564 980h54l-16 210h-76Z"/>
+    <path d="M636 980h54l-6 190h-76Z"/>
+  </g>
+
+  <!-- person with umbrella -->
+  <g>
+    <ellipse cx="436" cy="1352" rx="152" ry="24" fill="#02070C" opacity=".55" filter="url(#softBlur)"/>
+    <path d="M430 760c-96 0-172 66-188 156-4 24 16 32 36 18 42-32 90-48 152-48s112 16 154 48c20 14 40 6 36-18-16-90-94-156-190-156Z" fill="#060D15"/>
+    <path d="M430 760c-96 0-172 66-188 156-4 24 16 32 36 18 42-32 90-48 152-48" fill="none" stroke="#8FC3D8" stroke-width="4" opacity=".3"/>
+    <path d="M566 928c20 14 40 6 36-18-6-32-18-60-34-84" fill="none" stroke="#8FC3D8" stroke-width="4" opacity=".24"/>
+    <path d="M430 762v422" stroke="#050B12" stroke-width="8"/>
+    <path d="M430 930c-26 0-48 18-52 44l-24 252c-2 22 14 34 34 34 18 0 30-10 32-30l18-202 8 202c2 20 14 30 32 30 20 0 36-12 34-34l-24-252c-4-26-26-44-52-44Z" fill="#050B12"/>
+    <path d="M384 1280c-8 28-10 54-6 78 2 14 22 16 26 2 10-32 14-62 12-84Z" fill="#050B12"/>
+    <path d="M476 1280c8 28 10 54 6 78-2 14-22 16-26 2-10-32-14-62-12-84Z" fill="#050B12"/>
+    <path d="M404 1030c6 90 12 170 18 234M458 1030c-4 90-10 170-16 234" stroke="#22303C" stroke-width="3" opacity=".45" fill="none"/>
+    <path d="M398 958c30-18 66-18 96 0" stroke="#F0B77A" stroke-width="3" opacity=".45" fill="none"/>
+    <path d="M430 762c18 0 34 10 42 26" stroke="#F0B77A" stroke-width="4" opacity=".4" fill="none"/>
+  </g>
+
+  <!-- rain -->
+  <g stroke="#CFE5EE" stroke-linecap="round" filter="url(#rainBlur)" opacity=".4">
+    <path d="M80 120 60 250M180 40 160 160M300 100 280 230M410 30 392 140M520 110 502 240M640 50 620 180M760 120 740 250M850 40 832 160" stroke-width="2"/>
+    <path d="M120 400 100 530M240 340 222 460M360 420 342 540M480 360 462 480M600 430 582 550M720 370 702 490M820 430 802 550" stroke-width="1.5" opacity=".65"/>
+    <path d="M50 640 36 740M210 600 196 700M390 660 376 760M570 610 556 710M750 650 736 750M860 600 846 700" stroke-width="1.2" opacity=".45"/>
+  </g>
+
+  <!-- lens flare -->
+  <g opacity=".55">
+    <circle cx="300" cy="280" r="6" fill="#FFD9A8"/>
+    <circle cx="340" cy="340" r="12" fill="#FFD9A8" opacity=".2"/>
+    <circle cx="250" cy="220" r="22" fill="#7EC8E8" opacity=".08"/>
+    <path d="M300 280 450 520" stroke="#FFD9A8" stroke-width="1" opacity=".18"/>
+  </g>
+
+  <rect width="900" height="1600" fill="url(#vig)"/>
+  <rect width="900" height="1600" filter="url(#grainNight)" opacity=".65"/>
+</svg>
