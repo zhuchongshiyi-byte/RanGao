@@ -140,6 +140,9 @@
     stream: null,
     facing: 'environment',
     settings: { tips: true, grid: true, sound: true, auto: true },
+    liveParams: null,
+    liveFilter: null,
+    lastFrameSample: null,
     photos: [],
     filter: 'all',
     captured: null,
@@ -522,7 +525,8 @@
     els.screenCamera.classList.toggle('is-grid', !!state.settings.grid);
     els.screenCamera.classList.toggle('is-live', state.cameraOn);
     els.screenCamera.classList.toggle('is-front', state.facing === 'user');
-    els.feed.style.filter = scene.filter;
+    const params = state.cameraOn && state.settings.auto ? (state.liveParams || scene) : scene;
+    els.feed.style.filter = state.cameraOn && state.settings.auto && state.liveFilter ? state.liveFilter : scene.filter;
 
     if (!state.cameraOn) {
       const src = scene.image || FALLBACK_IMAGE;
@@ -536,11 +540,13 @@
 
     els.sceneName.textContent = scene.name;
     els.sceneConf.textContent = scene.confidence + '%';
-    els.sceneSub.textContent = scene.sub;
-    els.paramIso.textContent = scene.iso;
-    els.paramShutter.textContent = scene.shutter;
-    els.paramWb.textContent = scene.wb;
-    els.paramEv.textContent = scene.ev;
+    els.sceneSub.textContent = state.cameraOn && state.settings.auto && state.liveParams
+      ? `实时测光 · 环境亮度 ${Math.round(state.lastLuminance || 0)}/255`
+      : scene.sub;
+    els.paramIso.textContent = params.iso;
+    els.paramShutter.textContent = params.shutter;
+    els.paramWb.textContent = params.wb;
+    els.paramEv.textContent = params.ev;
     els.focus.style.setProperty('--fx', scene.focus[0] + '%');
     els.focus.style.setProperty('--fy', scene.focus[1] + '%');
     els.hintText.textContent = scene.tip;
@@ -692,7 +698,7 @@
   function startDetection() {
     stopDetection();
     state.detectTimer = window.setInterval(() => {
-      if (state.cameraOn && state.mode === 'auto' && state.settings.auto) {
+      if (state.cameraOn && state.settings.auto) {
         detectAndApply(false);
       }
     }, 5000);
@@ -706,17 +712,22 @@
   }
 
   async function detectAndApply(fromUser = false) {
-    if (!state.cameraOn || state.mode !== 'auto' || !state.settings.auto) return;
+    if (!state.cameraOn || !state.settings.auto) return;
     if (state.detectionBusy || !els.video.videoWidth) return;
     state.detectionBusy = true;
     try {
-      const key = await classifyFrame();
-      if (!key || !state.cameraOn || state.mode !== 'auto' || !state.settings.auto) return;
-      if (state.scene !== key) {
+      const analysis = await classifyFrame();
+      if (!analysis || !state.cameraOn || !state.settings.auto) return;
+      const key = analysis.key;
+      let sceneChanged = false;
+      if (state.mode === 'auto' && key && state.scene !== key) {
         state.scene = key;
-        renderCamera(true);
-        if (fromUser) toast(`已识别为${SCENES[key].label}，参数已更新`);
+        sceneChanged = true;
       }
+      state.liveParams = calculateLiveParams(currentScene(), analysis);
+      state.liveFilter = calculateLiveFilter(currentScene(), state.liveParams);
+      renderCamera(sceneChanged);
+      if (fromUser) toast(`实时测光已更新：ISO ${state.liveParams.iso} · EV ${state.liveParams.ev}`);
     } catch (e) {
       // Keep the previous scene if analysis fails.
     } finally {
@@ -734,26 +745,58 @@
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    let sum = 0;
+    let sum = 0, red = 0, green = 0, blue = 0;
     for (let i = 0; i < data.length; i += 4) {
       sum += data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722;
+      red += data[i]; green += data[i + 1]; blue += data[i + 2];
     }
-    const luminance = sum / (data.length / 4);
+    const pixels = data.length / 4;
+    const luminance = sum / pixels;
+    const color = { r: red / pixels, g: green / pixels, b: blue / pixels };
 
-    if (luminance < 47) return 'night';
-    if (luminance > 192) return 'backlit';
+    let key = luminance < 47 ? 'night' : luminance > 192 ? 'backlit' : 'daily';
 
     if (!state.faceUnsupported && 'FaceDetector' in window) {
       try {
         const detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
         const faces = await detector.detect(video);
-        if (faces && faces.length) return 'portrait';
+        if (faces && faces.length && state.mode === 'auto') key = 'portrait';
       } catch (e) {
         state.faceUnsupported = true;
       }
     }
 
-    return 'daily';
+    const now = performance.now();
+    const sample = new Uint8Array(data.length / 4);
+    for (let p = 0, i = 0; i < data.length; i += 4, p++) sample[p] = Math.round(data[i] * .2126 + data[i + 1] * .7152 + data[i + 2] * .0722);
+    let motion = 0;
+    if (state.lastFrameSample && state.lastFrameSample.length === sample.length) {
+      for (let i = 0; i < sample.length; i++) motion += Math.abs(sample[i] - state.lastFrameSample[i]);
+      motion = motion / sample.length;
+    }
+    state.lastFrameSample = sample;
+    return { key, luminance, color, motion, timestamp: now };
+  }
+
+  function calculateLiveParams(scene, analysis) {
+    const light = Math.max(8, Math.min(245, analysis.luminance));
+    state.lastLuminance = light;
+    const evValue = Math.max(-1.7, Math.min(2.0, Math.log2(112 / light)));
+    const baseIso = Number(scene.iso) || 200;
+    const motionBias = scene.key === 'sport' ? 2.8 : scene.key === 'pet' || scene.key === 'portrait' ? 1.8 : 1;
+    const iso = Math.max(50, Math.min(6400, Math.round((baseIso * Math.pow(2, evValue) * motionBias) / 50) * 50));
+    const baseDenominator = Number((scene.shutter || '1/125').match(/1\/(\d+)/)?.[1]) || 125;
+    const motionFactor = Math.max(1, Math.min(2.2, 1 + analysis.motion / 32));
+    const shutterScale = Math.pow(2, Math.min(1.4, Math.max(-1, -evValue)));
+    const shutterDenominator = Math.max(15, Math.min(2000, Math.round(baseDenominator * motionFactor * shutterScale)));
+    const colorBias = analysis.color.b - analysis.color.r;
+    const kelvin = Math.max(3000, Math.min(7500, Math.round((5200 + colorBias * 14) / 100) * 100));
+    return { iso: String(iso), shutter: `1/${shutterDenominator} s`, wb: `${kelvin} K`, ev: `${evValue > 0 ? '+' : ''}${evValue.toFixed(1)}`, evValue };
+  }
+
+  function calculateLiveFilter(scene, params) {
+    const brightness = Math.max(.82, Math.min(1.28, 1 + params.evValue * .12));
+    return scene.filter.replace(/brightness\([^)]*\)/, `brightness(${brightness.toFixed(2)})`);
   }
 
   /* ---------- capture ---------- */
@@ -803,7 +846,7 @@
         raw: captured.raw,
         scene: scene.key,
         date: new Date().toISOString(),
-        params: { iso: scene.iso, shutter: scene.shutter, wb: scene.wb, ev: scene.ev },
+        params: { ...(state.liveParams || scene) },
         note: scene.note,
         saved: false
       };
@@ -846,7 +889,7 @@
     optCanvas.width = W;
     optCanvas.height = H;
     const optCtx = optCanvas.getContext('2d');
-    if ('filter' in optCtx) optCtx.filter = scene.filter;
+    if ('filter' in optCtx) optCtx.filter = state.liveFilter || scene.filter;
     drawCover(optCtx, source, sourceWidth, sourceHeight, W, H, state.cameraOn && state.facing === 'user');
 
     return {
@@ -1248,7 +1291,14 @@
   function openExplain() {
     const scene = currentScene();
     els.explainSub.textContent = `${scene.name} · 简影替你调整了这些设置`;
-    els.explainList.innerHTML = scene.explain.map((item, index) => `
+    const explain = state.cameraOn && state.settings.auto && state.liveParams
+      ? [
+          { label: `当前曝光建议 ${state.liveParams.ev} EV`, text: `根据取景画面的实时平均亮度（${Math.round(state.lastLuminance || 0)}/255）计算，并对画面亮度做相应补偿。` },
+          { label: `感光度建议 ISO ${state.liveParams.iso}`, text: `结合当前光线和${scene.label}拍摄需求动态估算；光线变暗时提高，变亮时降低。` },
+          { label: `白平衡建议 ${state.liveParams.wb} · 快门建议 ${state.liveParams.shutter}`, text: `根据画面颜色偏向与主体运动变化实时更新。手机相机硬件仍使用系统自动曝光。` }
+        ]
+      : scene.explain;
+    els.explainList.innerHTML = explain.map((item, index) => `
       <div class="explain-item">
         <span>${String(index + 1).padStart(2, '0')}</span>
         <div><b>${item.label}</b><p>${item.text}</p></div>
@@ -1611,3 +1661,4 @@
     };
   }
 })();
+
